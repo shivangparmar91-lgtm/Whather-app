@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wathere - Modern Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <i data-lucide="cloud-rain"></i> Wathere
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html" class="btn-primary">Sign Up</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="search-section" style="text-align: center; margin-bottom: 3rem;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem; font-weight: 800;">Real-Time Weather Insights</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Search any city to get instant weather updates and 5-day forecasts.</p>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search for a city (e.g., London, New York)...">
+                <button id="searchBtn" class="btn-primary">Search</button>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loading" class="hidden">
+            <div class="loading-spinner"></div>
+            <p style="text-align: center; color: var(--text-secondary);">Fetching weather data...</p>
+        </div>
+
+        <!-- Weather Display Grid -->
+        <div id="weatherResult" class="weather-grid hidden">
+            <!-- Current Weather -->
+            <div class="current-weather glass">
+                <div class="location-date">
+                    <div>
+                        <h2 class="city-name" id="cityName">London</h2>
+                        <p style="color: var(--text-secondary);" id="currentDate">Saturday, May 9</p>
+                    </div>
+                    <button id="saveFavBtn" class="btn-primary" style="display: none;">
+                        <i data-lucide="heart"></i> Save
+                    </button>
+                </div>
+                
+                <div class="weather-main">
+                    <div class="temperature" id="temperature">22°C</div>
+                    <img id="weatherIcon" src="https://openweathermap.org/img/wn/01d@2x.png" alt="Weather Icon" class="weather-icon">
+                    <div>
+                        <h3 id="weatherDesc" style="font-size: 1.5rem; text-transform: capitalize;">Clear Sky</h3>
+                        <p style="color: var(--text-secondary);">Feels like <span id="feelsLike">24°C</span></p>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Humidity</div>
+                        <div class="detail-value" id="humidity">64%</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Wind Speed</div>
+                        <div class="detail-value" id="windSpeed">12 km/h</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Pressure</div>
+                        <div class="detail-value" id="pressure">1012 hPa</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Visibility</div>
+                        <div class="detail-value" id="visibility">10 km</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forecast Section -->
+            <div class="forecast-section">
+                <h2 class="forecast-title">5-Day Forecast</h2>
+                <div class="forecast-grid" id="forecastGrid">
+                    <!-- Forecast cards will be inserted here by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification Container -->
+    <div id="notification" class="notification hidden"></div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
