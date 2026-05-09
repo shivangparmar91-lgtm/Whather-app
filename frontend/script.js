@@ -1,5 +1,5 @@
 // API URL - Change this to your deployed backend URL when deploying
-const API_URL = 'http://localhost:7001/api';
+const API_URL = 'https://whather-app-5hlk.onrender.com/api';
 
 // DOM Elements
 const searchInput = document.getElementById('searchInput');
